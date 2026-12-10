@@ -1,5 +1,9 @@
-Check,# Incident,Batch & Source Row,Action
-Missing values,1,"[(1, 19)]",Flag & exclude from response analysis
-Duplicate observations,1,"[(1, 44)]",Remove confirmed duplicate
-Missing identifiers,1,"[(3, 37)]",Flag
-Potential RFU outliers,0,[],Review
+check,label,n_flagged,where,action,description
+missing_identifier,Missing identifier,0,-,excluded from analysis,"batch, plate, well or compound is missing"
+missing_replicate_id,Missing replicate ID,1,batch 3: row 37,flagged only,replicate number is missing (well position still identifies the observation)
+missing_rfu,Missing RFU,1,batch 1: row 19,excluded from analysis,no measured signal
+invalid_concentration,Invalid concentration/unit,0,-,excluded from analysis,"concentration or unit missing, non-numeric or unit not recognised"
+unknown_compound,Unknown compound,0,-,excluded from analysis,compound name not in the list of known compounds after standardisation
+exact_duplicate,Exact duplicate,1,batch 1: row 44,excluded from analysis,"identical record already present (extra copy removed, first occurrence kept)"
+conflicting_duplicate,Conflicting duplicate,0,-,excluded from analysis,same batch/plate/well appears more than once with different content
+rfu_outlier,Potential RFU outlier,3,"batch 2: row 32; batch 3: row 26, row 43",excluded from analysis,outside the outlier rule within its batch x compound x concentration group
